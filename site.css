@@ -339,3 +339,24 @@ a.connect:hover{background:var(--orange);border-color:var(--orange);color:var(--
   .nav-sub a{padding:14px 0;font-size:13px}
 }
 .name-link{color:inherit;text-decoration:none;transition:color .2s}.name-link:hover{color:var(--orange)}
+
+/* programmes on the mentorship page */
+.prog summary{grid-template-columns:64px minmax(0,1fr) auto}
+.p-thumb{width:64px;height:80px;object-fit:cover;display:block;border:1px solid var(--line)}
+.p-body{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(24px,4vw,56px);padding:0 0 44px 84px;align-items:start}
+.p-poster{width:100%;height:auto;display:block;border:1px solid var(--line)}
+.p-text{display:grid;gap:20px;min-width:0}
+.p-text p{margin:0;font:400 clamp(1.05rem,1.3vw,1.15rem)/1.7 var(--display);color:var(--paper)}
+.p-text .p-lead{font:italic 400 clamp(1.35rem,2vw,1.7rem)/1.35 var(--display);color:var(--orange)}
+.p-text h4{font:500 11px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--mute);margin:0 0 10px}
+.p-chips{display:flex;flex-wrap:wrap;gap:8px}
+.p-chips span{font:500 10.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--line);padding:9px 12px;color:var(--paper)}
+.p-verse{margin:0;padding-left:18px;border-left:2px solid var(--orange);font:italic 400 clamp(1.1rem,1.5vw,1.3rem)/1.55 var(--display);color:var(--paper)}
+.p-verse cite{display:block;margin-top:10px;font:400 11px/1 var(--mono);font-style:normal;letter-spacing:.14em;color:var(--orange)}
+.p-text .p-people{font-size:1rem}
+@media (max-width:760px){
+  .prog summary{grid-template-columns:48px minmax(0,1fr) auto}
+  .p-thumb{width:48px;height:60px}
+  .p-body{grid-template-columns:1fr;padding-left:0}
+  .p-poster{max-width:420px}
+}

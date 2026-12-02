@@ -314,3 +314,4 @@ a.connect:hover{background:var(--orange);border-color:var(--orange);color:var(--
 .connect.placeholder-line{border-style:dashed;border-color:rgba(232,93,38,.55);color:var(--mute)}
 @media (max-width:760px){.profile{grid-template-columns:1fr}.profile-photo{position:static;max-width:420px}}
 .offer a.go{text-decoration:none}
+.fellow-copy p{margin:0 0 1.1em;font:400 clamp(1.05rem,1.4vw,1.2rem)/1.7 var(--display);color:var(--paper);max-width:62ch}.fellow-copy p:last-child{margin-bottom:0}

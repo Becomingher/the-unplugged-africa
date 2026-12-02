@@ -284,3 +284,6 @@ a.mat:hover{border-color:var(--orange);color:var(--orange)}
   .foot-col:last-of-type{grid-column:1/-1}
   .foot-base{flex-direction:column;padding-right:56px}
 }
+
+/* team portraits */
+.photo-img{width:100%;max-width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;display:block;border:1px solid var(--line);background:#120f0d}

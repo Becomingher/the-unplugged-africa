@@ -338,3 +338,4 @@ a.connect:hover{background:var(--orange);border-color:var(--orange);color:var(--
   .nav-sub::before{display:none}
   .nav-sub a{padding:14px 0;font-size:13px}
 }
+.name-link{color:inherit;text-decoration:none;transition:color .2s}.name-link:hover{color:var(--orange)}

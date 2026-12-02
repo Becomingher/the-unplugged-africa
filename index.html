@@ -32,10 +32,18 @@
     <a class="brand" href="/" aria-label="The Unplugged Africa, home"><img src="logo.png" alt="The Unplugged Africa" width="475" height="139"></a>
     <button class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
     <nav class="nav" id="nav" aria-label="Main">
+      <a href="/" aria-current="page">Home</a>
       <a href="/about">About us</a>
-      <a href="/#what-we-do">What we do</a>
-      <a href="/mentorship">Mentorship</a>
+      <div class="nav-drop">
+        <button class="nav-trigger" aria-expanded="false" aria-haspopup="true">Programmes <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5"/></svg></button>
+        <div class="nav-sub">
+          <a href="/mentorship">Mentorship</a>
+          <a href="/#fellowship">Fellowship</a>
+          <a href="/#fund">Educational fund</a>
+        </div>
+      </div>
       <a href="/#testimonials">Testimonials</a>
+      <a href="mailto:theunpluggedafrica@gmail.com">Contact us</a>
       <a class="btn" href="/#fellowship">Join us</a>
     </nav>
   </div>
@@ -81,7 +89,7 @@
         <p>Structured and regimented training with recorded sessions, projects, periodic reviews, assignments and occasional 1:1 sessions with the founders.</p>
         <span class="go">Explore the classes &rarr;</span>
       </a>
-      <div class="offer">
+      <div class="offer" id="fund">
         <span class="tag">Fund</span>
         <span class="chip">In development</span>
         <h3>Educational fund</h3>
@@ -110,8 +118,8 @@
   </div>
 </section>
 
-<section class="t-panel" id="testimonials" aria-roledescription="carousel" aria-label="Testimonies">
-  <h2>Testimonies from our community</h2>
+<section class="t-panel" id="testimonials" aria-roledescription="carousel" aria-label="Testimonials">
+  <h2>Testimonials from our community</h2>
   <div class="t-viewport">
     <div class="t-track" id="tTrack" tabindex="0">
       <figure class="t-slide"><blockquote>&ldquo;I now put GOD first in everything I&rsquo;m doing.&rdquo;</blockquote><figcaption>Esther T.</figcaption></figure>
@@ -121,8 +129,8 @@
       <figure class="t-slide"><blockquote>&ldquo;Honestly, I lack words to describe how TUA has impacted me. It has changed my habits and my perspective. I&rsquo;ve found my way back to God, learned patience and given myself grace for the times I went off track. I am a proud member of TUA, and I am always grateful to my friend who told me about it.&rdquo;</blockquote><figcaption>Iniobong M.</figcaption></figure>
     </div>
     <div class="t-arrows">
-      <button class="t-arrow t-prev" id="tPrev" aria-label="Previous testimony"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M24 14H4M11 7l-7 7 7 7"/></svg></button>
-      <button class="t-arrow t-next" id="tNext" aria-label="Next testimony"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 14h20M17 7l7 7-7 7"/></svg></button>
+      <button class="t-arrow t-prev" id="tPrev" aria-label="Previous testimonial"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M24 14H4M11 7l-7 7 7 7"/></svg></button>
+      <button class="t-arrow t-next" id="tNext" aria-label="Next testimonial"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 14h20M17 7l7 7-7 7"/></svg></button>
     </div>
   </div>
 </section>

@@ -10,7 +10,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Syne:wght@500;600;700&family=DM+Mono:wght@400&display=swap">
 <link rel="stylesheet" href="site.css">
 <link rel="stylesheet" href="globe.css">
-<link rel="preload" as="image" href="earth-2k.jpg">
+<link rel="preload" as="image" href="earth-2k.jpg" crossorigin="anonymous">
+<link rel="preload" as="script" href="lib/globe.gl.min.js">
 </head>
 <body>
 <header class="site-head">
@@ -125,9 +126,9 @@
 </section>
 </div>
 </main>
-<script src="https://cdn.jsdelivr.net/npm/globe.gl@2.44.0/dist/globe.gl.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script src="lib/globe.gl.min.js"></script>
+<script src="lib/topojson-client.min.js"></script>
+<script src="lib/d3.min.js"></script>
 <script src="globe.js"></script>
 <footer class="site-foot">
   <div class="wrap">

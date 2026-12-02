@@ -50,11 +50,13 @@
   });
 })();
 
-/* newsletter: not connected to a mailing service yet */
+/* newsletter: hands the email to The Unplugged Africa's Substack, which confirms the subscription */
 (function(){
-  const f = document.getElementById('news'); if (!f) return;
-  f.addEventListener('submit', e => {
+  document.querySelectorAll('form.news').forEach(f => f.addEventListener('submit', e => {
     e.preventDefault();
-    document.getElementById('newsNote').textContent = 'Sign-up opens soon. Your email was not saved.';
-  });
+    const email = f.querySelector('input[type=email]').value.trim();
+    window.open('https://theunpluggedafrica.substack.com/subscribe?email=' + encodeURIComponent(email), '_blank', 'noopener');
+    const note = f.querySelector('.news-note');
+    if (note) note.textContent = 'Almost there: confirm your subscription in the Substack tab that just opened.';
+  }));
 })();

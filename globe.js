@@ -4,7 +4,8 @@
   const canGL = (() => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; } })();
   if (typeof Globe === 'undefined' || !canGL) {
     const g0 = document.getElementById('globe');
-    if (g0) { g0.style.opacity = 1; g0.innerHTML = '<p style="position:absolute;inset:0;display:grid;place-items:center;margin:0;color:rgba(243,237,228,.6);font:500 13px/1.5 var(--sans);letter-spacing:.08em;text-align:center;padding:0 24px">The globe could not load on this browser. Refreshing the page usually fixes it.</p>'; }
+    // show a still picture of the globe instead, so visitors never see an empty sky
+    if (g0) { g0.style.opacity = 1; g0.innerHTML = '<img src="globe-still.webp" alt="The Earth, centred on Africa" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);height:min(92%,92vw);width:auto;max-width:none;pointer-events:none;-webkit-mask-image:radial-gradient(circle,#000 58%,transparent 70%);mask-image:radial-gradient(circle,#000 58%,transparent 70%)">'; }
     document.querySelectorAll('.scene .ui').forEach(u => u.hidden = true);
     console.warn('globe could not load: ' + (typeof Globe === 'undefined' ? 'engine missing' : 'WebGL unavailable'));
     return;

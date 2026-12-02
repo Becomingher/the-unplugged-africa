@@ -1,16 +1,5 @@
 /* The Unplugged Africa globe: drifts over Africa, drag to turn, returns home; tap a country to zoom and read */
 (async function(){
-  // if the 3D engine or WebGL is unavailable, say so instead of showing an empty sky
-  const canGL = (() => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; } })();
-  if (typeof Globe === 'undefined' || !canGL) {
-    const g0 = document.getElementById('globe');
-    // show a still picture of the globe instead, so visitors never see an empty sky
-    if (g0) { g0.style.opacity = 1; g0.innerHTML = '<img src="globe-still.webp" alt="The Earth, centred on Africa" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);height:min(92%,92vw);width:auto;max-width:none;pointer-events:none;-webkit-mask-image:radial-gradient(circle,#000 58%,transparent 70%);mask-image:radial-gradient(circle,#000 58%,transparent 70%)">'; }
-    document.querySelectorAll('.scene .ui').forEach(u => u.hidden = true);
-    console.warn('globe could not load: ' + (typeof Globe === 'undefined' ? 'engine missing' : 'WebGL unavailable'));
-    return;
-  }
-
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const HOME = {lat:-4, lng:15};
   // camera height that makes the globe fill ~80% of the narrower side of its frame
@@ -62,6 +51,8 @@
     .bumpImageUrl('bump-1k.jpg')
     .onGlobeReady(() => {
       el.classList.add('ready');
+      // sharper texture on large screens, swapped in once the first one is showing
+      if (innerWidth >= 900) setTimeout(() => globe.globeImageUrl('earth.jpg'), 400);
     })
     .showAtmosphere(true)
     .atmosphereColor('#f2e6d6')
@@ -94,12 +85,6 @@
       f._el = wrap;
       return wrap;
     });
-
-  globe.renderer().domElement.addEventListener('webglcontextlost', e => {
-    e.preventDefault(); console.warn('globe: graphics context lost');
-    let tried = false; try { tried = sessionStorage.getItem('tuaGlobeRetry') === '1'; sessionStorage.setItem('tuaGlobeRetry','1'); } catch (_) { tried = true; }
-    if (!tried) setTimeout(() => location.reload(), 600);   // retry once per visit, never loop
-  }, {once:true});
 
   const mat = globe.globeMaterial();
   if (mat){ mat.shininess = 14; mat.bumpScale = 6; }

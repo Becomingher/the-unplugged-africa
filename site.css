@@ -251,7 +251,9 @@ a.mat:hover{border-color:var(--orange);color:var(--orange)}
   background:rgba(12,10,8,.66);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .foot-brand img{height:42px;width:auto}
 .foot-brand p{margin:18px 0 0;color:var(--paper);opacity:.85;font-size:17px;max-width:36ch;line-height:1.55}
-.foot-brand .foot-mail{font:400 13px/1.4 var(--mono);letter-spacing:.02em;opacity:.7}
+.foot-brand .foot-mail{font:400 13px/1.4 var(--mono);letter-spacing:.02em;opacity:.85}
+.foot-mail a{text-decoration:none;border-bottom:1px solid rgba(243,237,228,.3);user-select:text}
+.foot-mail a:hover{color:var(--orange);border-color:var(--orange)}
 .socials{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
 .soc{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(243,237,228,.18);
   background:rgba(243,237,228,.06);color:var(--paper);transition:background .2s,border-color .2s,color .2s}

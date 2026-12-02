@@ -1,5 +1,15 @@
 /* The Unplugged Africa globe: drifts over Africa, drag to turn, returns home; tap a country to zoom and read */
 (async function(){
+  // when a device can't run 3D, show a still picture of the Earth centred on Africa instead of an empty sky
+  function showStill(){
+    const g0 = document.getElementById('globe'); if (!g0) return;
+    g0.classList.add('ready'); g0.style.opacity = 1;
+    g0.innerHTML = '<img src="globe-still.webp" alt="The Earth, centred on Africa" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);height:min(92%,92vw);width:auto;max-width:none;pointer-events:none;-webkit-mask-image:radial-gradient(circle,#000 58%,transparent 70%);mask-image:radial-gradient(circle,#000 58%,transparent 70%)">';
+    document.querySelectorAll('.scene .ui').forEach(u => u.hidden = true);
+  }
+  const canGL = (() => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; } })();
+  if (typeof Globe === 'undefined' || !canGL) { showStill(); return; }
+
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const HOME = {lat:-4, lng:15};
   // camera height that makes the globe fill ~80% of the narrower side of its frame
@@ -85,6 +95,9 @@
       f._el = wrap;
       return wrap;
     });
+
+  // if the 3D view crashes during a visit, switch to the still picture
+  globe.renderer().domElement.addEventListener('webglcontextlost', e => { e.preventDefault(); showStill(); }, {once:true});
 
   const mat = globe.globeMaterial();
   if (mat){ mat.shininess = 14; mat.bumpScale = 6; }
